@@ -191,6 +191,7 @@ function layoutPins() {
     p.offset = offset;
     p.pin.style.bottom = offset + 'px';
     p.leader.style.height = offset + 'px';
+    if (p.tag) p.tag.hidden = !(offset > 0);
     placed.push({ x: pt.x, y: pt.y - offset });
   });
 }
@@ -199,7 +200,7 @@ function markSelectedPin() {
   pins.forEach(p => {
     const sel = target && itemKey(p.it) === itemKey(target);
     p.pin.classList.toggle('sel', !!sel);
-    p.tag.hidden = !sel;
+    p.tag.hidden = !(sel || p.offset > 0);
   });
 }
 
