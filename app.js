@@ -184,9 +184,9 @@ function layoutPins() {
     const pt = proj.containerPointFromCoords(p.ov.getPosition());
     let offset = 0;
     for (let guard = 0; guard < 6; guard++) {
-      const clash = placed.some(o => Math.abs(o.x - pt.x) < 22 && Math.abs(o.y - (pt.y - offset)) < 24);
+      const clash = placed.some(o => Math.abs(o.x - pt.x) < 26 && Math.abs(o.y - (pt.y - offset)) < 30);
       if (!clash) break;
-      offset += 25;
+      offset += 32;
     }
     p.offset = offset;
     p.pin.style.bottom = offset + 'px';
