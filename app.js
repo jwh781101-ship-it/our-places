@@ -84,7 +84,7 @@ async function sb(path, opts = {}) {
 const q = v => encodeURIComponent(v);
 async function loadShared() {
   const rows = await sb('our_places?select=id,name,category,memo,lat,lng,accuracy_m,author,created_at&is_deleted=eq.false&order=created_at.asc');
-  shared = (rows || []).map(r => ({ ...r, src: 'shared' }));
+  shared = (rows || []).map(r => ({ ...r, accuracy: r.accuracy_m, src: 'shared' }));
   sharedErr = '';
 }
 async function addShared(p) {
@@ -96,7 +96,7 @@ async function addShared(p) {
       lat: p.lat, lng: p.lng, accuracy_m: (p.accuracy == null ? null : Math.round(p.accuracy)), author: '가족'
     })
   });
-  return rows && rows[0] ? { ...rows[0], src: 'shared' } : null;
+  return rows && rows[0] ? { ...rows[0], accuracy: rows[0].accuracy_m, src: 'shared' } : null;
 }
 async function patchShared(id, patch) {
   const rows = await sb('our_places?id=eq.' + q(id), {
@@ -104,7 +104,7 @@ async function patchShared(id, patch) {
     headers: { Prefer: 'return=representation' },
     body: JSON.stringify({ ...patch, updated_at: new Date().toISOString() })
   });
-  return rows && rows[0] ? { ...rows[0], src: 'shared' } : null;
+  return rows && rows[0] ? { ...rows[0], accuracy: rows[0].accuracy_m, src: 'shared' } : null;
 }
 async function hideShared(id) {
   await sb('our_places?id=eq.' + q(id), {
