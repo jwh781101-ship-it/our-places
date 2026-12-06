@@ -192,6 +192,7 @@ function layoutPins() {
     p.pin.style.bottom = offset + 'px';
     p.leader.style.height = offset + 'px';
     if (p.tag) p.tag.hidden = !(offset > 0);
+    p.pin.classList.toggle('fan', offset > 0);
     placed.push({ x: pt.x, y: pt.y - offset });
   });
 }
