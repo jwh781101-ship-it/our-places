@@ -529,6 +529,7 @@ async function removeItem(it) {
   try {
     if (it.src === 'shared') {
       shared = shared.filter(x => x.id !== it.id); // 낙관적 반영
+      if (target && itemKey(target) === itemKey(it)) clearTarget();
       renderPins(); renderList(); closeSheet();
       await hideShared(it.id);
       toast('삭제했습니다');
