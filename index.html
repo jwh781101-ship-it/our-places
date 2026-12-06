@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 장소 — 묘소도 주차도, 내가 원하는 모든 위치</title>
+<meta name="description" content="묘소·주차·맛집·낚시·캠핑·숙소까지, 가족과 함께 쓰는 장소 지도. 카카오맵·스카이뷰·방향 안내.">
+<meta name="theme-color" content="#0f2e3a">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="우리 장소">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">📍</span>
+    <div>
+      <h1>우리 장소</h1>
+      <p>묘소도 찾고, 내가 원하는 모든 위치를 한곳에</p>
+    </div>
+  </div>
+  <button id="refreshBtn" class="ghost" type="button" title="가족 장소 새로고침" aria-label="가족 장소 새로고침">⟳</button>
+</header>
+
+<section class="searchwrap">
+  <form id="searchForm" class="searchbar" role="search">
+    <input id="q" type="search" placeholder="장소·주소 검색 (예: 안동 만운리, 하남 스타필드)" autocomplete="off" enterkeyhint="search">
+    <button type="submit" aria-label="검색">🔍</button>
+  </form>
+  <div id="searchResults" class="results" hidden></div>
+</section>
+
+<div class="mapwrap">
+  <div id="map"></div>
+
+  <div class="mapctrl">
+    <div class="maptype" role="group" aria-label="지도 종류">
+      <button type="button" data-type="road" class="on">일반</button>
+      <button type="button" data-type="sky">스카이뷰</button>
+    </div>
+    <div class="zoom">
+      <button id="zoomIn" type="button" aria-label="확대">＋</button>
+      <button id="zoomOut" type="button" aria-label="축소">－</button>
+    </div>
+  </div>
+
+  <div class="crosshair" id="crosshair" aria-hidden="true"></div>
+  <button id="locateBtn" class="fab" type="button" title="현위치" aria-label="현위치로 이동">🎯</button>
+  <div id="gpsLine" class="gpsline">현위치를 확인하는 중…</div>
+
+  <div id="sheet" class="sheet" hidden></div>
+</div>
+
+<div id="bearing" class="bearing" hidden>
+  <div class="arrow" id="bearingArrow" aria-hidden="true">➤</div>
+  <div class="btext">
+    <b id="bName">—</b>
+    <span id="bInfo">—</span>
+  </div>
+  <button id="bClear" class="ghost" type="button">닫기</button>
+</div>
+
+<div class="actions">
+  <button id="saveCenterBtn" class="primary" type="button">📍 이 위치 저장</button>
+  <button id="parkBtn" class="park" type="button">🅿️ 주차 저장</button>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button type="button" data-tab="all" class="on">전체</button>
+  <button type="button" data-tab="묘소">묘소</button>
+  <button type="button" data-tab="local">내 기기</button>
+  <button type="button" data-tab="parking">주차</button>
+</nav>
+
+<main id="list" class="list" aria-live="polite"></main>
+
+<p class="foot">가족 공유 장소는 가족 모두에게 보이고, 주차·내 기기 장소는 이 휴대폰에만 저장됩니다.<br>지도를 움직여 십자선을 맞춘 뒤 ‘📍 이 위치 저장’을 누르면 현장에 서 있지 않아도 저장할 수 있습니다.</p>
+
+<div id="editor" class="modal" hidden>
+  <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+    <h2 id="edTitle">위치 저장</h2>
+    <p class="coords" id="edCoords">—</p>
+
+    <div class="cats" id="edCats" role="group" aria-label="종류"></div>
+
+    <label class="field">이름
+      <input id="edName" type="text" placeholder="예: 할아버지 묘, 3번 출구 주차" autocomplete="off">
+    </label>
+
+    <label class="field">메모 (선택)
+      <textarea id="edMemo" rows="2" placeholder="예: 입구에서 오른쪽 30걸음, 비 오면 진입로 미끄러움"></textarea>
+    </label>
+
+    <div class="store" id="edStore" role="group" aria-label="저장 위치">
+      <button type="button" data-store="local">📱 내 기기에만</button>
+      <button type="button" data-store="shared" class="on">👨‍👩‍👧 가족 공유</button>
+    </div>
+    <p class="hint" id="edHint">가족 공유: 가족 누구나 보고 고칠 수 있습니다. 로그인 없이 바로 저장됩니다.</p>
+
+    <div class="modalfoot">
+      <button type="button" id="edCancel" class="ghost">취소</button>
+      <button type="button" id="edSave" class="primary">저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=57f7d24c1e9ef3f362ec1510316df26b&libraries=services&autoload=false"></script>
+<script src="app.js"></script>
+</body>
+</html>

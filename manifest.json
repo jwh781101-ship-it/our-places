@@ -1,0 +1,17 @@
+{
+  "name": "우리 장소 — 묘소·주차·내 장소 지도",
+  "short_name": "우리 장소",
+  "description": "묘소도 찾고, 내가 원하는 모든 위치를 한곳에. 가족 공유 장소와 내 기기 장소를 카카오맵·스카이뷰로.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f5",
+  "theme_color": "#0f2e3a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
