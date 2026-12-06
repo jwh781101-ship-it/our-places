@@ -88,7 +88,7 @@ input,textarea,select{font-size:16px !important; font-family:inherit; color:var(
   display:grid; place-items:center; font-size:15px; line-height:1;
 }
 .pin.cat-묘소{border-color:#7a5230}
-.pin.cat-주차{border-color:var(--park)}
+.pin.cat-주차{border-color:#0b3f9e; background:var(--park); color:#fff; font-weight:900; font-size:14px}
 .pin.cat-맛집{border-color:#d2691e}
 .pin.cat-낚시·캠핑{border-color:#2e7d32}
 .pin.cat-숙소{border-color:#6a1b9a}
