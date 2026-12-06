@@ -213,7 +213,7 @@ function markSelectedPin() {
 /* ── 내 위치 ── */
 function updateGpsLine() {
   const g = $('#gpsLine');
-  if (!myPos) { g.textContent = '현위치 확인 중… (🎯 버튼을 누르면 위치를 켭니다)'; return; }
+  if (!myPos) { g.textContent = '현위치를 켜려면 오른쪽 🎯 버튼을 누르세요'; return; }
   let t = '현위치: ' + myPos.lat.toFixed(5) + ', ' + myPos.lng.toFixed(5) + ' · 오차 약 ' + Math.round(myPos.accuracy || 0) + 'm';
   if (target) t += ' · ' + target.name + '까지 ' + fmtDist(dist(myPos, target));
   g.textContent = t;
