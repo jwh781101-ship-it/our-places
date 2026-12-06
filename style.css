@@ -5,6 +5,7 @@
   --shadow:0 8px 24px rgba(15,45,60,.14);
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg); color:var(--ink);
